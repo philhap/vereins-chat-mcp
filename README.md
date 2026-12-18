@@ -7,7 +7,7 @@ Gebaut für einen Sportverein und dort im Einsatz.
 > **In English:** A read-only MCP server and chat web app for a sports club's
 > member database. Every tool response is built from a field whitelist, so the
 > language model only ever sees pseudonyms. Real names are swapped back in on
-> the way out, between server and browser. 187 tests enforce that no personal
+> the way out, between server and browser. Automated tests enforce that no personal
 > data reaches the model API.
 
 ## Das Problem
@@ -120,12 +120,12 @@ Betrieb: [VPS-Betriebsanleitung](docs/betrieb-vps.md)
 
 ## Qualitätssicherung
 
-- 187 Tests, alle mit fiktiven Personen und ohne Zugriff auf die echte API
+- Alle Tests mit fiktiven Personen und ohne Zugriff auf die echte API
 - PII-Sweep: Jede Tool-Antwort wird auf verbotene Felder geprüft
 - PII-Stichprobe am echten Index (`scripts/pii_stichprobe.py`): prüft, dass
   kein Klarname aus dem Pseudonym-Mapping im Suchindex steht. Die Konsole
   zeigt nur Zähler.
-- Read-only ist testgesichert: Der API-Client kennt nur `get()`
+- Read-only ist testgesichert: Der API-Client kennt nur lesende Aufrufe (`get()`, `get_bytes()`)
 
 ## Designentscheidungen
 
