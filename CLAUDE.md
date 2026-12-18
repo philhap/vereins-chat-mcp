@@ -5,7 +5,7 @@ Spec: `docs/superpowers/specs/2026-07-12-webling-mcp-phase-a-design.md`
 
 ## Unverhandelbare Regeln
 
-- **Read-only:** `client/http.py` hat NUR `get()`. Keine Schreibfunktionen
+- **Read-only:** `client/http.py` hat nur lesende Funktionen (`get()`, `get_bytes()`). Keine Schreibfunktionen
   anlegen — auch nicht "für später". Der API-Key hat nur Lese-Rechte.
 - **Privacy-Whitelist:** `privacy.py` ist die EINZIGE Stelle, die
   entscheidet, welche Felder ein LLM sieht. Neue Felder für Tool-Antworten
